@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FantasyX — FullTime Match Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0A0A0C;
+    --panel: #15131A;
+    --panel-raised: #1D1A24;
+    --border: #2A2632;
+    --gold: #D4AF37;
+    --gold-bright: #F2CD6B;
+    --purple: #6D3FD1;
+    --purple-bright: #9B6CF0;
+    --text: #F4F1EA;
+    --text-dim: #9992A3;
+    font-size: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 50; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(10,10,12,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .navbar { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.15rem; }
+  .brand .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--gold) 0%, var(--purple) 100%); flex-shrink: 0; }
+  .navlinks { display: flex; gap: 22px; font-size: 0.92rem; color: var(--text-dim); flex: 1; overflow-x: auto; }
+  .navlinks a:hover, .navlinks a.active { color: var(--gold-bright); }
+  .signin-btn { background: var(--purple); color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap; border: 1px solid var(--purple-bright); }
+  .signin-btn:hover { background: var(--purple-bright); }
+
+  .page-header { padding: 48px 0 22px; }
+  .page-header h1 { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 6px; }
+  .page-header p { color: var(--text-dim); margin: 0; }
+
+  /* ---- HOME ---- */
+  .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.98; margin: 0 0 18px; }
+  .hero h1 .accent { background: linear-gradient(90deg, var(--gold-bright), var(--purple-bright)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--text-dim); font-size: 1.05rem; max-width: 46ch; margin: 0 0 24px; }
+  .hero .ctas { display: flex; gap: 14px; }
+  .btn-primary { background: var(--gold); color: #1a1406; font-weight: 700; padding: 13px 24px; border-radius: 9px; }
+  .btn-ghost { border: 1px solid var(--border); padding: 13px 24px; border-radius: 9px; color: var(--text); }
+
+  .mockcard { background: linear-gradient(160deg, var(--panel-raised), var(--panel)); border: 1px solid var(--border); border-radius: 18px; padding: 26px; position: relative; overflow: hidden; }
+  .mockcard::after { content: ""; position: absolute; width: 220px; height: 220px; background: radial-gradient(circle, rgba(109,63,209,0.35), transparent 70%); top: -80px; right: -60px; }
+  .mockcard .rating { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 3.2rem; color: var(--gold-bright); }
+  .mockcard .tier { color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.08em; margin-top: -6px; }
+  .mockcard .name { font-weight: 700; font-size: 1.3rem; margin-top: 18px; }
+  .mockcard .club { color: var(--text-dim); font-size: 0.9rem; }
+  .mockstats { display: flex; gap: 22px; margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
+  .mockstats div b { display: block; font-size: 1.3rem; color: var(--purple-bright); }
+  .mockstats div span { font-size: 0.72rem; color: var(--text-dim); }
+
+  .chips { display: flex; gap: 10px; overflow-x: auto; padding: 18px 0 28px; border-bottom: 1px solid var(--border); }
+  .chip { flex-shrink: 0; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+  .grid2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; padding: 32px 0 60px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .panel h2 { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { text-align: left; color: var(--text-dim); font-weight: 500; font-size: 0.75rem; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .pts { color: var(--gold-bright); font-weight: 700; }
+  .transfer-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .transfer-row:last-child { border-bottom: none; }
+  .fee { color: var(--purple-bright); font-weight: 700; }
+
+  /* ---- LEAGUES ---- */
+  .filter-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filter-chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 0.82rem; color: var(--text-dim); }
+  .filter-chip.active { background: var(--purple); color: #fff; border-color: var(--purple-bright); }
+  .sample-tag { display: inline-block; font-size: 0.68rem; color: var(--text-dim); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; margin-left: 8px; }
+  .league-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 16px; padding-bottom: 56px; }
+  .league-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .league-card .badge { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), var(--purple)); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.9rem; color: #120d1a; }
+  .league-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .league-card span { color: var(--text-dim); font-size: 0.82rem; }
+
+  /* ---- TRANSFERS ---- */
+  .transfers-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding-bottom: 60px; }
+  .sidebar .group { margin-bottom: 22px; }
+  .sidebar label { display: block; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 8px; }
+  .sidebar .opt { padding: 8px 10px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 4px; color: var(--text-dim); }
+  .sidebar .opt.active { background: var(--panel-raised); color: var(--gold-bright); }
+  .tlist .transfer-row span:first-child { display: flex; flex-direction: column; }
+  .tlist .transfer-row small { color: var(--text-dim); font-size: 0.74rem; }
+
+  /* ---- RANKINGS ---- */
+  .top3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .top3 .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .top3 .rank { color: var(--gold-bright); font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 1.1rem; }
+  .top3 .pname { font-weight: 700; margin: 6px 0 2px; }
+  .top3 .pos { color: var(--text-dim); font-size: 0.82rem; margin-bottom: 10px; }
+  .top3 .figs { display: flex; gap: 18px; font-size: 0.82rem; color: var(--text-dim); }
+  .top3 .figs b { display: block; color: var(--text); font-size: 1rem; }
+
+  /* ---- LIVE ---- */
+  .live-empty { background: var(--panel); border: 1px dashed var(--border); border-radius: 14px; padding: 44px; text-align: center; color: var(--text-dim); margin-bottom: 28px; }
+  .highlight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 16px; padding-bottom: 60px; }
+  .highlight-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .highlight-thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--panel-raised), #000); display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 0.8rem; }
+  .highlight-card .meta { padding: 12px 14px; }
+  .highlight-card .meta h4 { margin: 0 0 2px; font-size: 0.92rem; }
+  .highlight-card .meta span { color: var(--text-dim); font-size: 0.78rem; }
+
+  /* ---- LOGIN ---- */
+  .login-wrap { min-height: calc(100vh - 68px); display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 40px; }
+  .login-copy h1 { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.02; margin: 0 0 16px; }
+  .login-copy p { color: var(--text-dim); max-width: 44ch; margin-bottom: 30px; }
+  .feature-tiles { display: grid; gap: 16px; margin-top: 8px; }
+  .tile { display: flex; gap: 14px; }
+  .tile .icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; background: var(--panel-raised); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--gold-bright); font-family: 'Unbounded', sans-serif; }
+  .tile h3 { margin: 0 0 4px; font-size: 0.98rem; }
+  .tile p { margin: 0; color: var(--text-dim); font-size: 0.88rem; }
+  .stat-row { display: flex; gap: 36px; margin-top: 32px; }
+  .stat-row b { display: block; font-family: 'Unbounded', sans-serif; font-size: 1.5rem; }
+  .stat-row span { color: var(--text-dim); font-size: 0.8rem; }
+
+  .signin-card { background: linear-gradient(160deg, var(--panel-raised), var(--panel)); border: 1px solid var(--border); border-radius: 18px; padding: 32px; }
+  .signin-card h2 { font-family: 'Unbounded', sans-serif; font-size: 1.5rem; margin: 0 0 10px; }
+  .signin-card p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 22px; }
+  .discord-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(90deg, var(--purple), #5a35b0); color: #fff; font-weight: 700; padding: 14px; border-radius: 10px; border: 1px solid var(--purple-bright); font-size: 0.95rem; cursor: pointer; }
+  .discord-btn:hover { filter: brightness(1.1); }
+  .fineprint { font-size: 0.78rem; color: var(--text-dim); margin-top: 16px; }
+  .signed-in-box { background: var(--panel-raised); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 0.88rem; }
+  .signed-in-box b { color: var(--gold-bright); }
+
+  footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--text-dim); font-size: 0.8rem; display: flex; justify-content: space-between; }
+
+  .view { display: none; }
+  @media (max-width: 860px) {
+    .hero, .grid2, .login-wrap, .transfers-layout, .top3 { grid-template-columns: 1fr; }
+    .navlinks { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap navbar">
+    <a href="#home" class="brand"><span class="mark"></span>FANTASYX</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#home" data-route="home">Feed</a>
+      <a href="#leagues" data-route="leagues">Leagues</a>
+      <a href="#transfers" data-route="transfers">Transfers</a>
+      <a href="#rankings" data-route="rankings">Rankings</a>
+      <a href="#live" data-route="live">Live</a>
+    </div>
+    <a href="#login" class="signin-btn" id="navSignin">Sign in</a>
+  </div>
+</nav>
+
+<main id="view-home" class="view">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>WHISTLE<br>TO<span class="accent"> FULL TIME.</span></h1>
+        <p>Every goal, save and transfer from FullTime, tracked match by match and rated the moment the whistle blows.</p>
+        <div class="ctas">
+          <a href="#login" class="btn-primary">Claim your card</a>
+          <a href="#leagues" class="btn-ghost">Browse leagues</a>
+        </div>
+      </div>
+      <div class="mockcard">
+        <div class="rating">88</div>
+        <div class="tier">GOLD · STRIKER</div>
+        <div class="name">kairosvt</div>
+        <div class="club">Nightshade FC</div>
+        <div class="mockstats">
+          <div><b>21</b><span>GOALS</span></div>
+          <div><b>9</b><span>ASSISTS</span></div>
+          <div><b>£58M</b><span>VALUE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chips">
+      <div class="chip"><span class="dot"></span>Nightshade FC</div>
+      <div class="chip"><span class="dot" style="background:var(--purple)"></span>Obsidian United</div>
+      <div class="chip"><span class="dot"></span>Dockside AC</div>
+      <div class="chip"><span class="dot" style="background:var(--purple)"></span>Vantage Rovers</div>
+      <div class="chip"><span class="dot"></span>Ironview</div>
+    </div>
+
+    <section class="grid2">
+      <div class="panel">
+        <h2>FullTime Premier — Matchday 14</h2>
+        <table>
+          <tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          <tr><td>1</td><td>Nightshade FC</td><td>14</td><td>11</td><td>2</td><td>1</td><td class="pts">35</td></tr>
+          <tr><td>2</td><td>Obsidian United</td><td>14</td><td>10</td><td>1</td><td>3</td><td class="pts">31</td></tr>
+          <tr><td>3</td><td>Vantage Rovers</td><td>14</td><td>8</td><td>3</td><td>3</td><td class="pts">27</td></tr>
+          <tr><td>4</td><td>Dockside AC</td><td>14</td><td>7</td><td>2</td><td>5</td><td class="pts">23</td></tr>
+          <tr><td>5</td><td>Ironview</td><td>14</td><td>6</td><td>3</td><td>5</td><td class="pts">21</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>Latest Transfers</h2>
+        <div class="transfer-row"><span>kairosvt <span style="color:var(--text-dim)">→ Nightshade FC</span></span><span class="fee">£58M</span></div>
+        <div class="transfer-row"><span>n0vastrike <span style="color:var(--text-dim)">→ Obsidian United</span></span><span class="fee">£41M</span></div>
+        <div class="transfer-row"><span>glassdribble <span style="color:var(--text-dim)">→ Ironview</span></span><span class="fee">£19M</span></div>
+        <div class="transfer-row"><span>pivot.exe <span style="color:var(--text-dim)">→ Vantage Rovers</span></span><span class="fee">£12M</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="view-leagues" class="view">
+  <div class="wrap">
+    <div class="page-header">
+      <h1>Leagues</h1>
+      <p>Every active FullTime league on FantasyX, ranked by tier<span class="sample-tag">sample layout — no leagues live yet</span></p>
+    </div>
+    <div class="filter-chips">
+      <div class="filter-chip active">All</div>
+      <div class="filter-chip">Tier S</div>
+      <div class="filter-chip">Tier A</div>
+      <div class="filter-chip">Tier B</div>
+      <div class="filter-chip">Unranked</div>
+    </div>
+    <div class="league-grid">
+      <div class="league-card"><div class="badge">FP</div><h3>FullTime Premier</h3><span>12 competitions · Season 1</span></div>
+      <div class="league-card"><div class="badge">OC</div><h3>Obsidian Cup</h3><span>4 competitions · Season 1</span></div>
+      <div class="league-card"><div class="badge">VR</div><h3>Vantage Rovers Cup</h3><span>3 competitions · Season 1</span></div>
+      <div class="league-card"><div class="badge">NC</div><h3>Nightshade Circuit</h3><span>6 competitions · Season 1</span></div>
+      <div class="league-card"><div class="badge">IW</div><h3>Ironview Weekly</h3><span>2 competitions · Season 1</span></div>
+      <div class="league-card"><div class="badge">DX</div><h3>Dockside Exhibition</h3><span>1 competition · Season 1</span></div>
+    </div>
+  </div>
+</main>
+
+<main id="view-transfers" class="view">
+  <div class="wrap">
+    <div class="page-header"><h1>Transfer Centre</h1><p>Confirmed moves across all ranked leagues <span class="sample-tag">sample data</span></p></div>
+    <div class="transfers-layout">
+      <div class="sidebar">
+        <div class="group"><label>TYPE</label>
+          <div class="opt active">All</div><div class="opt">Signings</div><div class="opt">Loans</div><div class="opt">Released</div>
+        </div>
+        <div class="group"><label>LEAGUE</label>
+          <div class="opt active">All leagues</div><div class="opt">FullTime Premier</div><div class="opt">Obsidian Cup</div>
+        </div>
+        <div class="group"><label>TIMEFRAME</label>
+          <div class="opt active">All time</div><div class="opt">Last 24 hours</div><div class="opt">Last 7 days</div>
+        </div>
+      </div>
+      <div class="panel tlist">
+        <h2>Latest transfers</h2>
+        <div class="transfer-row"><span>kairosvt <small>Free agent → Nightshade FC</small></span><span class="fee">£58M</span></div>
+        <div class="transfer-row"><span>n0vastrike <small>Dockside AC → Obsidian United</small></span><span class="fee">£41M</span></div>
+        <div class="transfer-row"><span>glassdribble <small>Free agent → Ironview</small></span><span class="fee">£19M</span></div>
+        <div class="transfer-row"><span>pivot.exe <small>Obsidian United → Vantage Rovers</small></span><span class="fee">£12M</span></div>
+        <div class="transfer-row"><span>halftime_hero <small>Ironview → Free agent</small></span><span class="fee">Released</span></div>
+        <div class="transfer-row"><span>clipcurl <small>Vantage Rovers → Nightshade FC</small></span><span class="fee">Loan</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main id="view-rankings" class="view">
+  <div class="wrap">
+    <div class="page-header"><h1>Rankings</h1><p>Production, trophies and opponent quality, position-normalised <span class="sample-tag">sample data</span></p></div>
+    <div class="top3">
+      <div class="card"><div class="rank">#1</div><div class="pname">kairosvt</div><div class="pos">Striker · EU</div><div class="figs"><div><b>21</b>Goals</div><div><b>9</b>Assists</div><div><b>1420</b>Score</div></div></div>
+      <div class="card"><div class="rank">#2</div><div class="pname">n0vastrike</div><div class="pos">Striker · NA</div><div class="figs"><div><b>17</b>Goals</div><div><b>12</b>Assists</div><div><b>1310</b>Score</div></div></div>
+      <div class="card"><div class="rank">#3</div><div class="pname">glassdribble</div><div class="pos">Winger · EU</div><div class="figs"><div><b>14</b>Goals</div><div><b>18</b>Assists</div><div><b>1205</b>Score</div></div></div>
+    </div>
+    <div class="panel">
+      <table>
+        <tr><th>#</th><th>Player</th><th>Position</th><th>G</th><th>A</th><th>Score</th></tr>
+        <tr><td>1</td><td>kairosvt</td><td>Striker</td><td>21</td><td>9</td><td class="pts">1420</td></tr>
+        <tr><td>2</td><td>n0vastrike</td><td>Striker</td><td>17</td><td>12</td><td class="pts">1310</td></tr>
+        <tr><td>3</td><td>glassdribble</td><td>Winger</td><td>14</td><td>18</td><td class="pts">1205</td></tr>
+        <tr><td>4</td><td>pivot.exe</td><td>Midfielder</td><td>6</td><td>15</td><td class="pts">980</td></tr>
+        <tr><td>5</td><td>clipcurl</td><td>Defender</td><td>2</td><td>4</td><td class="pts">812</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+
+<main id="view-live" class="view">
+  <div class="wrap">
+    <div class="page-header"><h1>Live</h1><p>Streamed matches and highlights from every FantasyX league</p></div>
+    <div class="live-empty">Nobody is live right now. Streams show up here the moment a caster goes live.</div>
+    <div class="highlight-grid">
+      <div class="highlight-card"><div class="highlight-thumb">▶ Highlights</div><div class="meta"><h4>Nightshade 4-0 Ironview</h4><span>Full highlight reel · FP MD 14</span></div></div>
+      <div class="highlight-card"><div class="highlight-thumb">▶ Highlights</div><div class="meta"><h4>Top 5 goals · MD 13</h4><span>#1 kairosvt, 71' · FP MD 13</span></div></div>
+      <div class="highlight-card"><div class="highlight-thumb">▶ Highlights</div><div class="meta"><h4>Best dribbles of the week</h4><span>#1 glassdribble · FP MD 12</span></div></div>
+    </div>
+  </div>
+</main>
+
+<main id="view-login" class="view">
+  <div class="wrap login-wrap">
+    <div class="login-copy">
+      <h1>Your card<br>is waiting.</h1>
+      <p>Sign in with Discord and FantasyX builds your card straight from how you play FullTime — no setup needed.</p>
+      <div class="feature-tiles">
+        <div class="tile"><div class="icon">R</div><div><h3>Earned, not entered</h3><p>Your rating and stats come from replays of your actual matches.</p></div></div>
+        <div class="tile"><div class="icon">M</div><div><h3>Every match, broken down</h3><p>Shot maps, heatmaps and highlight clips for each game you play.</p></div></div>
+        <div class="tile"><div class="icon">C</div><div><h3>One card, every league</h3><p>Clubs, transfers and trophies from across FullTime, in one place.</p></div></div>
+      </div>
+      <div class="stat-row">
+        <div><b>62,000+</b><span>matches rated</span></div>
+        <div><b>14,000+</b><span>players tracked</span></div>
+      </div>
+    </div>
+    <div class="signin-card" id="signinCard">
+      <h2>Sign in</h2>
+      <p>Your card, your clubs, and every match you've played.</p>
+      <button class="discord-btn" id="discordBtn">Continue with Discord</button>
+      <p class="fineprint">Your clubs and league roles come from your Discord.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap"><span>© FantasyX</span><span>FullTime Data Partner</span></footer>
+
+<script>
+  // ---- Discord OAuth config ----
+  // Swap these for your real values once the bot + auth server are deployed.
+  // CLIENT_ID comes from the Discord Developer Portal; AUTH_BASE is your VPS's
+  // auth server (see api/auth in the bot project) which completes the login.
+  const DISCORD_CLIENT_ID = 'YOUR_CLIENT_ID_HERE';
+  const AUTH_CALLBACK = 'https://your-project.vercel.app/api/auth/callback';
+
+  function discordAuthUrl() {
+    const params = new URLSearchParams({
+      client_id: DISCORD_CLIENT_ID,
+      redirect_uri: AUTH_CALLBACK,
+      response_type: 'code',
+      scope: 'identify',
+    });
+    return 'https://discord.com/api/oauth2/authorize?' + params.toString();
+  }
+
+  document.getElementById('discordBtn').addEventListener('click', () => {
+    window.location.href = discordAuthUrl();
+  });
+
+  // If the auth server redirected back here with ?user=<name>, show a signed-in state.
+  // (This only fires once the real backend in api/auth is deployed and wired up.)
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('user')) {
+    document.getElementById('signinCard').innerHTML =
+      '<h2>Signed in</h2><div class="signed-in-box">Welcome back, <b>' +
+      params.get('user').replace(/[<>&]/g, '') +
+      '</b>. Your FantasyX card is ready.</div>';
+    document.getElementById('navSignin').textContent = params.get('user');
+  }
+
+  // ---- Hash routing ----
+  const views = {};
+  document.querySelectorAll('.view').forEach((el) => { views[el.id.replace('view-', '')] = el; });
+
+  function route() {
+    const v = location.hash.replace('#', '') || 'home';
+    Object.keys(views).forEach((k) => { views[k].style.display = (k === v) ? 'block' : 'none'; });
+    document.querySelectorAll('#navlinks a').forEach((a) => {
+      a.classList.toggle('active', a.dataset.route === v);
+    });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+</script>
+</body>
+</html>
